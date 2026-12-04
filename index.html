@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CULINQ: Food. People. Proof. Kitchen jobs and hiring in Mumbai</title>
+<meta name="description" content="CULINQ is a free app for chefs, cooks and kitchens in Mumbai. Show your skill in a 30-second video, get seen, get hired. Join the waitlist.">
+<link rel="canonical" href="https://culinq.com/">
+<meta name="theme-color" content="#141210">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CULINQ">
+<meta property="og:title" content="CULINQ: Food. People. Proof. Kitchen jobs and hiring in Mumbai"><meta property="og:description" content="CULINQ is a free app for chefs, cooks and kitchens in Mumbai. Show your skill in a 30-second video, get seen, get hired. Join the waitlist.">
+<meta property="og:url" content="https://culinq.com/"><meta property="og:image" content="https://culinq.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "CULINQ", "url": "https://culinq.com", "logo": "https://culinq.com/favicon.svg", "email": "support@culinq.com", "sameAs": ["https://www.instagram.com/culinq.in/", "https://x.com/culinq_in"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CULINQ", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "A free app where kitchen workers show 30-second skill proofs and kitchen owners hire people they can trust."}</script></head><body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/" aria-label="CULINQ">CULIN<svg class="qmark" viewBox="0 0 100 100" role="img" aria-label="Q" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hr" x1="0.1" y1="0.1" x2="0.95" y2="0.9"><stop offset="0" stop-color="#ffc01a"/><stop offset="0.45" stop-color="#ff7a1c"/><stop offset="1" stop-color="#ff3535"/></linearGradient><linearGradient id="ht" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4d"/><stop offset="1" stop-color="#d41e4e"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#hr)" d="M50 .2a49.7 49.7 0 1 0 0 99.4A49.7 49.7 0 0 0 50 .2zm0 21.2a28.5 28.5 0 1 1 0 57 28.5 28.5 0 0 1 0-57z"/><rect x="45.7" y="70.7" width="60.6" height="16" rx="8" transform="rotate(41 76 78.7)" fill="url(#ht)"/></svg></a>
+<nav><a href="/chefs/">For chefs</a><a href="/kitchens/">For kitchens</a><a href="/#join">Join</a></nav></header>
+<main>
+<div class="hero"><div>
+<span class="pill">Mumbai first · Free</span>
+<h1>Food. People. Proof.</h1>
+<p class="lead">India's food and kitchen network where you don't just say you can cook. You show it in 30 seconds. Chefs and cooks get seen. Kitchens hire people they can trust.</p>
+<p><a class="cta" href="#join">Join the waitlist</a></p></div>
+<form class="join card" id="join" novalidate>
+<h3>Join the Mumbai waitlist</h3>
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
+<div><label for="wa">WhatsApp number or email</label><input id="wa" name="wa" autocomplete="off" placeholder="+91 98XXXXXXXX or you@email.com" maxlength="80" required></div>
+<div><label for="role">I am a</label><select id="role" name="role"><option value="chef">Chef / cook / kitchen staff</option><option value="owner">Cafe or cloud kitchen owner</option><option value="other">Something else</option></select></div>
+<div><label for="city">City</label><input id="city" name="city" value="Mumbai" maxlength="60"></div>
+<input type="text" name="website" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button class="cta" type="submit" id="go">Get early access</button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<p class="fine">We only use your number or email to tell you when CULINQ opens. No spam. See our <a href="/privacy/">privacy policy</a>.</p>
+</form>
+<p class="wach"><a class="cta alt" href="https://whatsapp.com/channel/0029Vb9HMME7dmefZ9CSKp11" target="_blank" rel="noopener noreferrer">Join Official WhatsApp Channel</a></p>
+<script>
+(function(){
+var f=document.getElementById('join');if(!f)return;
+var q=new URLSearchParams(location.search);var src=(q.get('src')||document.referrer.split('/')[2]||'direct').slice(0,40);
+f.addEventListener('submit',async function(e){
+e.preventDefault();var m=document.getElementById('msg'),b=document.getElementById('go');
+m.className='msg';m.textContent='';
+if(document.getElementById('website').value){m.className='msg ok';m.textContent='Thank you!';return;}
+var name=f.name.value.trim(),raw=f.wa.value.trim(),isMail=raw.indexOf('@')>-1,wa=isMail?raw.toLowerCase():raw.replace(/[^0-9+]/g,''),role=f.role.value,city=f.city.value.trim();
+if(!name){m.className='msg err';m.textContent='Please enter your name.';return;}
+if(isMail?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(wa):wa.replace(/\D/g,'').length<10){m.className='msg err';m.textContent='Please enter a valid WhatsApp number or email.';return;}
+b.disabled=true;b.textContent='Saving...';
+try{
+var r=await fetch('https://mobebfrstwvhvfecwaru.supabase.co/rest/v1/waitlist',{method:'POST',headers:{'apikey':'sb_publishable_10kxrUmGNy2vFQK4DIqtOw__wcQq7w1','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,whatsapp:wa,role:role,city:city||null,src:src})});
+if(r.ok||r.status===409){f.reset();f.city.value='Mumbai';m.className='msg ok';m.textContent="You're on the list. We'll reach out when CULINQ opens.";}
+else{m.className='msg err';m.textContent='Could not save. Please try again, or write to support@culinq.com.';}
+}catch(x){m.className='msg err';m.textContent='No internet. Please try again.';}
+b.disabled=false;b.textContent='Get early access';
+});
+})();
+</script>
+</div>
+<section><h2>How it works</h2><div class="grid3">
+<div class="card"><div class="step">1 · SHOW</div><h3>Post a 30-second skill proof</h3><p>Knife work, tadka, dough, plating. A short real video is your resume.</p></div>
+<div class="card"><div class="step">2 · GET SEEN</div><h3>Kitchens see the real you</h3><p>Owners watch your work first. No agent in the middle, no fake promises.</p></div>
+<div class="card"><div class="step">3 · GET HIRED</div><h3>Talk directly</h3><p>Chat with the kitchen, agree on the job, start work. Free for chefs.</p></div></div></section>
+<section><div class="two">
+<div class="card"><h2>For chefs and cooks</h2><ul class="tick"><li>Free to join, free to apply</li><li>Show your skill, not just a CV</li><li>Real kitchens near you</li></ul><p><a href="/chefs/">See how it works for chefs →</a></p></div>
+<div class="card"><h2>For cafes and cloud kitchens</h2><ul class="tick"><li>See skill before the interview</li><li>Hire people who can actually do the job</li><li>No agent fees</li></ul><p><a href="/kitchens/">See how it works for kitchens →</a></p></div></div></section>
+</main>
+<footer><div>© 2026 CULINQ. Made in India, starting in Mumbai.</div>
+<div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/delete-account/">Delete account</a><a href="https://whatsapp.com/channel/0029Vb9HMME7dmefZ9CSKp11" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a><a href="mailto:support@culinq.com">support@culinq.com</a></div></footer>
+</div></body></html>
